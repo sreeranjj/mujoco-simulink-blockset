@@ -120,7 +120,7 @@ end
     [~,~,ext]=fileparts(downloadLink);
     downloadFile = fullfile(libraryFolder, strcat('download', ext));
     status = mkdir(libraryFolder); %#ok<NASGU> 
-    websave(downloadFile, downloadLink);
+    websave(downloadFile, downloadLink, weboptions('Timeout', 60));
     if strcmp(ext,'.zip')
         unzip(downloadFile, downloadfolder);
     elseif strcmp(ext, '.gz')
