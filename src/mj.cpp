@@ -205,7 +205,7 @@ void MujocoModelInstance::step(std::vector<double> u)
     {
         mj_step2(m, d);  // apply the control and move to the new state
     }
-    mj_step(m, d);
+    mj_step1(m, d);
     dMutex.unlock();
 }
 
