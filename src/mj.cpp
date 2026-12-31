@@ -76,7 +76,10 @@ int MujocoModelInstance::initData()
     char err[1000] = "err";
     d = mj_makeData(m);
     if(!d) return -1;
-    else return 0;
+    // Compute the sensors for the initial state, so outputs are valid at t = 0
+    mj_forward(m, d);
+    return 0;
+    //else return 0;
 }
 
 MujocoModelInstance::~MujocoModelInstance()
@@ -193,6 +196,14 @@ void MujocoModelInstance::step(std::vector<double> u)
     for (unsigned index = 0; index < u.size(); index++)
     {
         d->ctrl[index] = u[index];
+    }
+    if (m->opt.integrator == mjINT_RK4)
+    {
+        mj_step(m, d);   // mj_step2 does not support RK4
+    }
+    else
+    {
+        mj_step2(m, d);  // apply the control and move to the new state
     }
     mj_step(m, d);
     dMutex.unlock();
