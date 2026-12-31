@@ -1,0 +1,21 @@
+<mujoco model="pendulum">
+    <!-- Pendulum that starts horizontal. Uses the default Euler integrator. -->
+    <option timestep="0.005"/>
+
+    <worldbody>
+        <body name="arm" pos="0 0 2">
+            <joint name="hinge" type="hinge" axis="1 0 0"/>
+            <geom type="box" size="0.1 0.8 0.1" pos="0 0.8 0"/>
+        </body>
+    </worldbody>
+
+    <actuator>
+        <motor name="motor" joint="hinge"/>
+    </actuator>
+
+    <!-- The order matters: tSensorTiming.m reads the clock first, then the orientation -->
+    <sensor>
+        <clock name="clock"/>
+        <framequat name="orientation" objtype="body" objname="arm"/>
+    </sensor>
+</mujoco>

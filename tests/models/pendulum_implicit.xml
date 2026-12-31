@@ -1,0 +1,5 @@
+<mujoco>
+    <!-- Same pendulum, using the implicit integrator -->
+    <include file="pendulum.xml"/>
+    <option integrator="implicit"/>
+</mujoco>

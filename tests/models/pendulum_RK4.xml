@@ -1,0 +1,5 @@
+<mujoco>
+    <!-- Same pendulum, using the RK4 integrator -->
+    <include file="pendulum.xml"/>
+    <option integrator="RK4"/>
+</mujoco>
